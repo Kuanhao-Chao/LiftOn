@@ -1,150 +1,271 @@
-<p align="center">
-  <img alt="LiftOn logo" src="https://storage.googleapis.com/storage.khchao.com/figures/LiftOn/LiftOn_color.png" width="90%">
-</p>
+<img alt="My Logo" class="logo header-image only-light align-center" src="https://storage.googleapis.com/storage.khchao.com/figures/LiftOn/LiftOn_color.png" style="width:90%">
 
-<p align="center">
-  <a href="https://github.com/Kuanhao-Chao/LiftOn/blob/main/LICENSE"><img alt="License: GPLv3" src="https://img.shields.io/badge/License-GPLv3-yellow.svg"></a>
-  <a href="https://github.com/Kuanhao-Chao/LiftOn/releases"><img alt="Version v1.0.14" src="https://img.shields.io/badge/version-v1.0.14-blue"></a>
-  <a href="https://pepy.tech/project/lifton"><img alt="PyPI downloads" src="https://static.pepy.tech/personalized-badge/lifton?period=total&units=abbreviation&left_color=grey&right_color=blue&left_text=PyPi%20downloads"></a>
-  <a href="https://github.com/Kuanhao-Chao/LiftOn/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/Kuanhao-Chao/lifton/total.svg?style=social&logo=github&label=Download"></a>
-  <a href="https://github.com/Kuanhao-Chao/LiftOn/releases"><img alt="Platform: macOS/Linux" src="https://img.shields.io/badge/platform-macOS_/Linux-green.svg"></a>
-  <a href="https://colab.research.google.com/github/Kuanhao-Chao/LiftOn/blob/main/notebook/lifton_example.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
-</p>
+<div class="content">
+<a class="reference external image-reference" href="https://img.shields.io/badge/License-GPLv3-yellow.svg"><img alt="https://img.shields.io/badge/License-GPLv3-yellow.svg" src="https://img.shields.io/badge/License-GPLv3-yellow.svg"></a>
+<a class="reference external image-reference" href="https://img.shields.io/badge/version-v1.0.14-blue"><img alt="https://img.shields.io/badge/version-v1.0.14-blue" src="https://img.shields.io/badge/version-v1.0.14-blue"></a>
+<a class="reference external image-reference" href="https://pepy.tech/project/lifton"><img alt="https://static.pepy.tech/personalized-badge/lifton?period=total&amp;units=abbreviation&amp;left_color=grey&amp;right_color=blue&amp;left_text=PyPi%20downloads" src="https://static.pepy.tech/personalized-badge/lifton?period=total&amp;units=abbreviation&amp;left_color=grey&amp;right_color=blue&amp;left_text=PyPi%20downloads"></a>
+<a class="reference external image-reference" href="https://github.com/Kuanhao-Chao/lifton/releases"><img alt="https://img.shields.io/github/downloads/Kuanhao-Chao/lifton/total.svg?style=social&amp;logo=github&amp;label=Download" src="https://img.shields.io/github/downloads/Kuanhao-Chao/lifton/total.svg?style=social&amp;logo=github&amp;label=Download"></a>
+<a class="reference external image-reference" href="https://github.com/Kuanhao-Chao/lifton/releases"><img alt="https://img.shields.io/badge/platform-macOS_/Linux-green.svg" src="https://img.shields.io/badge/platform-macOS_/Linux-green.svg"></a>
+<a class="reference external image-reference" href="https://colab.research.google.com/github/Kuanhao-Chao/lifton/blob/main/notebook/lifton_example.ipynb"><img alt="https://colab.research.google.com/assets/colab-badge.svg" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-LiftOn is a homology-based genome annotation lift-over tool that combines DNA alignments ([Liftoff](https://academic.oup.com/bioinformatics/article/37/12/1639/6035128?login=true), by [Dr. Alaina Shumate](https://scholar.google.com/citations?user=N3tXk7QAAAAJ&hl=en)) and protein alignments ([miniprot](https://academic.oup.com/bioinformatics/article/39/1/btad014/6989621), by [Dr. Heng Li](http://liheng.org)) to map annotations between assemblies of the same or different species.
+LiftOn is a homology-based lift-over tool using both DNA-DNA alignments (from <a href="https://academic.oup.com/bioinformatics/article/37/12/1639/6035128?login=true" target="_blank">Liftoff</a>, credits to <a href="https://scholar.google.com/citations?user=N3tXk7QAAAAJ&amp;hl=en" target="_blank">Dr. Alaina Shumate</a>) and protein-DNA alignments (from <a href="https://academic.oup.com/bioinformatics/article/39/1/btad014/6989621" target="_blank">miniprot</a>, credits to <a href="http://liheng.org" target="_blank">Dr. Heng Li</a>) to accurately map annotations between genome assemblies of the same or different species. LiftOn employs a two-step <a href="https://khchao.com/LiftOn/content/behind_scenes.html#protein-maximization-algorithm">protein maximization algorithm</a> to improve the annotation of protein-coding genes in the T2T-CHM13 <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_RefSeq_Liftoff_v5.1.gff3.gz" target="_blank">JHU RefSeqv110 + Liftoff v5.1</a> annotation.
+The latest T2T-CHM13 annotation generated by LiftOn is available as <a href="ftp://ftp.ccb.jhu.edu/pub/data/LiftOn/JHU_LiftOn_v1.0.14_chm13v2.0.gff3" target="_blank">JHU_LiftOn_v1.0.14_chm13v2.0.gff3 <i class="fa fa-download"></i></a>, lifted from the GRCh38.p14 RefSeq annotation (release RS_2025_08) with LiftOn v1.0.14.
 
-The latest precomputed T2T-CHM13 annotation is available as [JHU_LiftOn_v1.0.14_chm13v2.0.gff3](ftp://ftp.ccb.jhu.edu/pub/data/LiftOn/JHU_LiftOn_v1.0.14_chm13v2.0.gff3), lifted from GRCh38.p14 RefSeq (release RS_2025_08) with LiftOn v1.0.14.
+<section id="whats-new" class="">
+<h2>What's new in v1.0.14</h2>
+<p>LiftOn now reads through declared recoded codons (RefSeq <code>transl_except</code> and Ensembl/GENCODE selenocysteine rows) so selenoproteins are not truncated at internal stops, and rewrites <code>transl_except</code> in the lifted model's own coordinates. It also follows each annotation's declared genetic code (<code>transl_table</code>). On GRCh38 to T2T-CHM13, the 53 transcripts of all 25 human selenoprotein genes now average 0.998 protein identity with none below 0.9 (v1.0.12 averaged 0.906 with 11 below 0.9 under the same evaluator), and all 13 human mitochondrial proteins match reference length (up from 8 of 13).</p>
+<p>When miniprot finds a reference gene at a second unoccupied target locus (for example, after a whole-genome duplication), LiftOn now places it there by default. Pass <code>--no-rescue-second-locus</code> to keep single-locus placement.</p>
+<p>v1.0.14 also handles GTF and sparse coding references more reliably, bounds isoform-rescue prefetch memory (<code>--rescue-max-inflight</code>), speeds up the windowed aligner, and fixes duplicated or intron-spanning CDS blocks, overlapping exons, and misbound trans-spliced gene fragments. See <a href="https://github.com/Kuanhao-Chao/LiftOn/blob/main/CHANGELOG.md">CHANGELOG.md</a> for the full release notes and validation benchmarks.</p>
 
-## What's new in v1.0.14
+<h3>Defaults and compatibility flags</h3>
+<p>For targets over 4 Gb, LiftOn runs Liftoff/minimap2 before miniprot automatically so their index-memory peaks do not overlap (<code>--parallel-aligners</code> overrides). Passing <code>-t N</code> parallelizes alignment and per-locus processing by default, <code>-dir</code>/<code>--intermediate-dir</code> isolates concurrent runs, and <code>run_manifest.json</code> records commands, timings, and native process signals. LiftOn also detects flat prokaryotic GFF3 annotations automatically, copies reference attributes (<code>Dbxref</code>, <code>product</code>, <code>protein_id</code>) onto rebuilt <code>ID=cds-&lt;transcript&gt;</code> rows, and harmonizes coding transcripts to <code>mRNA</code>.</p>
+<p>Between distant species, protein-coverage rescue, isoform rescue, and terminal stop-codon completion raised primary-assembly gene recall from 0.32-0.36 to 0.59-0.64 (human to zebrafish, chicken, and xenopus). Every output-affecting default added since v1.0.9 can be turned off to reproduce earlier versions or the <em>Genome Research</em> (2025) manuscript:</p>
+<table>
+<thead>
+<tr><th>Default behavior</th><th>Since</th><th>Opt-out flag</th></tr>
+</thead>
+<tbody>
+<tr><td>Place a reference gene at a second unoccupied target locus</td><td>v1.0.14</td><td><code>--no-rescue-second-locus</code></td></tr>
+<tr><td>Rescue compact-genome hits with at least 0.8 protein coverage</td><td>v1.0.12</td><td><code>--no-coverage-rescue-gate</code></td></tr>
+<tr><td>Carry matching isoforms onto miniprot-rescued genes</td><td>v1.0.12</td><td><code>--no-rescue-isoforms</code></td></tr>
+<tr><td>Extend miniprot-derived terminal CDS and exon by the downstream stop codon</td><td>v1.0.12</td><td><code>--no-orf-stop-completion</code></td></tr>
+<tr><td>Score miniprot's native CDS-only model as a third merge candidate</td><td>v1.0.10</td><td><code>--no-miniprot-candidate</code></td></tr>
+<tr><td>Lower the miniprot rescue identity floor (0.50 toward 0.30) as recall drops</td><td>v1.0.10</td><td><code>--no-adaptive-rescue-floor</code></td></tr>
+<tr><td>Rescue reference coding genes missed by DNA lift (<code>lifton_rescue=miniprot_only</code>)</td><td>v1.0.9</td><td><code>--no-miniprot-rescue</code></td></tr>
+<tr><td>Lift all gene-like top-level types (pseudogenes, <code>ncRNA_gene</code>, etc.)</td><td>v1.0.9</td><td><code>--gene-only</code></td></tr>
+<tr><td>Keep the higher-scoring model per transcript (best-of-outcome merge)</td><td>v1.0.9</td><td><code>--legacy-merge</code></td></tr>
+<tr><td>Use anchor-windowed alignment above ~2,500 aa / 8,000 nt to bound memory</td><td>v1.0.9</td><td><code>--full-dp-align</code></td></tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
 
-LiftOn now reads through declared recoded codons (RefSeq `transl_except` and Ensembl/GENCODE selenocysteine rows) so selenoproteins are not truncated at internal stops, and rewrites `transl_except` in the lifted model's own coordinates. It also follows each annotation's declared genetic code (`transl_table`). On GRCh38 to T2T-CHM13, the 53 transcripts of all 25 human selenoprotein genes now average 0.998 protein identity with none below 0.9 (v1.0.12 averaged 0.906 with 11 below 0.9 under the same evaluator), and all 13 human mitochondrial proteins match reference length (up from 8 of 13).
+<section id="installation-wrap" class="">
+<h2>Installation<a class="headerlink" href="#installation-wrap" title="Permalink to this heading">#</a></h2>
 
-When miniprot finds a reference gene at a second unoccupied target locus (for example, after a whole-genome duplication), LiftOn now places it there by default. Pass `--no-rescue-second-locus` to keep single-locus placement.
+<section id="install-through-pip">
+<span id="id2"></span><h3>Install through pip<a class="headerlink" href="#install-through-pip" title="Permalink to this heading">#</a></h3>
+<p>Install LiftOn's Python runtime from <a class="reference external" href="https://pypi.org/project/lifton/">PyPI</a>. Fresh standard lifts also require the <strong>minimap2 and miniprot executables on PATH</strong>; pip does not install them.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ pip install lifton
+</pre></div>
+</div>
+<p>Install the external aligners through Conda with strict channel priority:</p>
+<pre>conda install --override-channels -c conda-forge -c bioconda --strict-channel-priority minimap2 miniprot</pre>
+<p>Standard pip installs do not require mappy. The optional experimental binding is available through <code>pip install "lifton[native]"</code>; its source builds need a C compiler and zlib development headers. Conda supplies a prebuilt mappy alternative. See the <a href="https://khchao.com/LiftOn/content/installation.html">installation guide</a> for complete Conda, macOS and Seqera environments.</p>
+<div class="line-block">
+</div>
+</section>
 
-v1.0.14 also handles GTF and sparse coding references more reliably, bounds isoform-rescue prefetch memory (`--rescue-max-inflight`), speeds up the windowed aligner, and fixes duplicated or intron-spanning CDS blocks, overlapping exons, and misbound trans-spliced gene fragments. See [CHANGELOG.md](https://github.com/Kuanhao-Chao/LiftOn/blob/main/CHANGELOG.md) for the full release notes and validation benchmarks.
+<section id="install-from-source">
+<span id="id4"></span><h3>Install from source<a class="headerlink" href="#install-from-source" title="Permalink to this heading">#</a></h3>
+<p>You can also install LiftOn from source. Check out the <a class="reference external" href="https://github.com/Kuanhao-Chao/LiftOn">latest version </a>
+!</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ git clone https://github.com/Kuanhao-Chao/LiftOn
 
-### Defaults and compatibility flags
+$ cd LiftOn
+$ python -m pip install .
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+</section>
 
-For targets over 4 Gb, LiftOn runs Liftoff/minimap2 before miniprot automatically so their index-memory peaks do not overlap (`--parallel-aligners` overrides). Passing `-t N` parallelizes alignment and per-locus processing by default, `-dir`/`--intermediate-dir` isolates concurrent runs, and `run_manifest.json` records commands, timings, and native process signals. LiftOn also detects flat prokaryotic GFF3 annotations automatically, copies reference attributes (`Dbxref`, `product`, `protein_id`) onto rebuilt `ID=cds-<transcript>` rows, and harmonizes coding transcripts to `mRNA`.
 
-Between distant species, protein-coverage rescue, isoform rescue, and terminal stop-codon completion raised primary-assembly gene recall from 0.32-0.36 to 0.59-0.64 (human to zebrafish, chicken, and xenopus). Every output-affecting default added since v1.0.9 can be turned off to reproduce earlier versions or the *Genome Research* (2025) manuscript:
+<section id="why-lifton" class="">
+<h2>Why LiftOn❓<a class="headerlink" href="#why-lifton" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Burgeoning number of genome assemblies</strong>: As of December 2023, there are 30,530 eukaryotic genomes, 567,228 prokaryotic genomes, and 66,429 viruses listed on NCBI (<a class="reference external" href="https://www.ncbi.nlm.nih.gov/genome/browse/#!/overview/">NCBI genome browser</a>). However, genome annotation is lagging behind. As more high-quality assemblies are generated, we need an accurate lift-over tool to annotate them.</p></li>
+<li><p><strong>Improved protein-coding gene mapping</strong>: The popular <a class="reference external" href="https://academic.oup.com/bioinformatics/article/37/12/1639/6035128?login=true">Liftoff</a> tool maps genes based on DNA alignments alone. <a class="reference external" href="https://github.com/lh3/miniprot">Miniprot</a> maps genes based on protein alignments but, without gene structure information, may not be as accurate on their own (See <a class="reference internal" href="https://khchao.com/LiftOn/content/how_to_page.html#why-lifton-qa"><span class="std std-ref">FAQ Common mistakes of Liftoff and miniprot</span></a>). LiftOn combines both DNA-to-genome and protein-to-genome alignments and produces better gene mapping results! LiftOn improves upon the current released T2T-CHM13 annotation (<a class="reference external" href="https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_RefSeq_Liftoff_v5.1.gff3.gz">JHU RefSeqv110 + Liftoff v5.1</a>).</p></li>
+<li><p><strong>Improved distantly related species lift-over</strong>: A key limitation of DNA-based lift-over tools is that they do not perform well when the reference and target genomes have significantly diverged. With the help of protein alignments and the protein maximization algorithm, LiftOn improves the lift-over process between distantly related species. See "<a class="reference internal" href="https://khchao.com/LiftOn/content/distant_species_liftover/liftover_mouse_2_rat.html#distant-species-liftover-mouse-to-rat"><span class="std std-ref">Mouse to Rat</span></a>" and "<a class="reference internal" href="https://khchao.com/LiftOn/content/distant_species_liftover/liftover_drosophila_erecta.html#distant-species-liftover-drosophila-melanogaster-2-erecta"><span class="std std-ref">Drosophila melanogaster to Drosophila erecta</span></a>" result sections.</p></li>
+</ol>
+<p>LiftOn is free, it's open source, it's easy to install , and it's in Python!</p>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="who-is-it-for" class="">
+<h2>Who is it for❓<a class="headerlink" href="#who-is-it-for" title="Permalink to this heading">#</a></h2>
+<p>LiftOn is designed for researchers and bioinformaticians who are interested in genome annotation. It is an easy-to-install and easy-to-run command-line tool. Specifically, it is beneficial in the following scenarios:</p>
+<ol class="arabic simple">
+<li><p>If you have sequenced and assembled a new genome and require annotation, LiftOn provides an efficient solution for generating annotations for your genome.</p></li>
+<li><p>LiftOn is an excellent tool for those looking to perform comparative genomics analysis. It facilitates the lifting over and comparison of gene contents between different genomes, aiding in understanding evolutionary relationships and functional genomics.</p></li>
+<li><p>For researchers interested in using T2T-CHM13 annotations, try LiftOn! We have pre-generated the <a class="reference external" href="ftp://ftp.ccb.jhu.edu/pub/data/LiftOn/JHU_LiftOn_v1.0.14_chm13v2.0.gff3">JHU_LiftOn_v1.0.14_chm13v2.0.gff3</a> file for your convenience.</p></li>
+</ol>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="what-does-lifton-do" class="">
+<h2>What does LiftOn do❓<a class="headerlink" href="#what-does-lifton-do" title="Permalink to this heading">#</a></h2>
+<p>Let's first define the problem:
+Given a reference <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></mjx-assistive-mml></mjx-container></span>, an <strong>Annotation</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.153em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mi>A</mi></msub></math></mjx-assistive-mml></mjx-container></span>, and a target <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D447 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math></mjx-assistive-mml></mjx-container></span>. The lift-over problem is defined as the process of changing the coordinates of <strong>Annotation</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="3" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.153em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mi>A</mi></msub></math></mjx-assistive-mml></mjx-container></span> from <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="4" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></mjx-assistive-mml></mjx-container></span> to <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="5" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D447 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math></mjx-assistive-mml></mjx-container></span>, and generate a new annotation file <strong>Annotation</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="6" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D447 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.153em; margin-left: -0.12em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>A</mi></msub></math></mjx-assistive-mml></mjx-container></span>. A simple illustration of the lift-over problem is shown in <a class="reference internal" href="#liftover-illustration"><span class="std std-numref">Figure 1</span></a>.</p>
+<figure class="align-center" id="id4">
+<figcaption>
+<span id="liftover-illustration"></span><a class="reference internal image-reference" href="https://storage.googleapis.com/storage.khchao.com/figures/LiftOn/liftover_illustration.gif"><img alt="graphics/liftover_illustration.gif" src="https://storage.googleapis.com/storage.khchao.com/figures/LiftOn/liftover_illustration.gif" style="width: 672.5px; height: 270.0px;"></a>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+<p>LiftOn is the best tool to help you solve this problem! LiftOn employs a two-step <a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#protein-maximization-algorithm"><span class="std std-ref">protein maximization algorithm</span></a> (PM algorithm).</p>
+<ol class="arabic simple">
+<li><p>The first module is the <em>chaining algorithm</em>. It starts by extracting protein sequences annotated by Liftoff and miniprot. LiftOn then aligns these sequences to full-length reference proteins. For each gene locus, LiftOn compares each section of the protein alignments from Liftoff and miniprot, chaining together the best combinations.</p></li>
+<li><p>The second module is the <em>open-reading frame search (ORF search) algorithm</em>. In the case of truncated protein-coding transcripts, this algorithm examines alternative frames to identify the ORF that produces the longest match with the reference protein.</p></li>
+</ol>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="inputs-outputs" class="">
+<h2>Inputs &amp; outputs<a class="headerlink" href="#inputs-outputs" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>Input</strong>:</dt><dd><ol class="arabic simple">
+<li><p>target <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="7" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D447 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math></mjx-assistive-mml></mjx-container></span> in FASTA format.</p></li>
+<li><p>reference <strong>Genome</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="8" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math></mjx-assistive-mml></mjx-container></span> in FASTA format.</p></li>
+<li><p>reference <strong>Annotation</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="9" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D445 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.153em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mi>A</mi></msub></math></mjx-assistive-mml></mjx-container></span> in GFF3 format.</p></li>
+</ol>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Output</strong>:</dt><dd><ol class="arabic simple">
+<li><p>LiftOn annotation file, <strong>Annotation</strong> <span class="math notranslate nohighlight"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="10" style="font-size: 118.9%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D447 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.153em; margin-left: -0.12em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>A</mi></msub></math></mjx-assistive-mml></mjx-container></span>, in GFF3 format.</p></li>
+<li><p>Protein sequence identities &amp; mutation types</p></li>
+<li><p>Features with extra copies</p></li>
+<li><p>Unmapped features</p></li>
+</ol>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="user-support" class="">
+<h2>User support<a class="headerlink" href="#user-support" title="Permalink to this heading">#</a></h2>
+<p>Please go through the <a class="reference internal" href="#table-of-contents"><span class="std std-ref">documentation</span></a> below first. If you have questions about using the package, a bug report, or a feature request, please use the GitHub issue tracker here:</p>
+<p><a class="reference external" href="https://github.com/Kuanhao-Chao/LiftOn/issues">https://github.com/Kuanhao-Chao/LiftOn/issues</a></p>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="key-contributors" class="">
+<h2>Key contributors<a class="headerlink" href="#key-contributors" title="Permalink to this heading">#</a></h2>
+<p>LiftOn was designed and developed by <a class="reference external" href="https://khchao.com/">Kuan-Hao Chao</a>.  This documentation was written by <a class="reference external" href="https://khchao.com/">Kuan-Hao Chao</a> and <a class="reference external" href="https://github.com/am12">Alan Man</a>. The LiftOn logo was designed by <a class="reference external" href="https://github.com/am12">Alan Man</a>.</p>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="table-of-contents" class="">
+<span id="id3"></span><h2>Table of contents<a class="headerlink" href="#table-of-contents" title="Permalink to this heading">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#system-requirements">System requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#install-through-pip">Install through pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#install-through-conda">Install through conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#install-from-source">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#check-lifton-installation">Check LiftOn installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/installation.html#now-you-are-ready-to-go">Now, you are ready to go !</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/quickstart.html">Quick Start Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/quickstart.html#super-quick-start-one-liner">Super-Quick Start (one-liner)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/quickstart.html#interpreting-outputs-on-the-terminal">Interpreting outputs on the terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/quickstart.html#try-lifton-on-google-colab">Try LiftOn on Google Colab</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/same_species_liftover/index.html">Same species lift-over</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/close_species_liftover/index.html">Closely related species lift-over</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/distant_species_liftover/index.html">Distantly related species lift-over</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Info</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/output_explanation.html">Output files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/output_explanation.html#lifton-gff3">lifton.gff3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/output_explanation.html#lifton-output">lifton_output/</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/feature_counting.html">Gene / Transcript counting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/feature_counting.html#gene-counting">Gene counting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/feature_counting.html#transcript-counting">Transcript counting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/evaluation_metrics.html">Evaluation metrics - sequence identity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/evaluation_metrics.html#dna-sequence-identity-score">DNA sequence identity score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/evaluation_metrics.html#protein-sequence-identity-score">Protein sequence identity score</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html">Behind the scenes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#deciding-chromosomes-and-features-for-annotation-lift-over">Deciding chromosomes and features for annotation lift-over</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#matching-miniprot-liftoff-genome-annotation">Matching miniprot &amp; Liftoff genome annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#protein-maximization-algorithm">Protein-maximization algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#mutation-report">Mutation report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/behind_scenes.html#reference">Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/how_to_page.html">FAQ ...</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/function_manual.html">User Manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/function_manual.html#lifton">LiftOn</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://khchao.com/LiftOn/content/changelog.html#v1-0-0">v1.0.1</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://khchao.com/LiftOn/content/contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+<section id="lifton-s-limitation">
+<h2>LiftOn's limitation<a class="headerlink" href="#lifton-s-limitation" title="Permalink to this heading">#</a></h2>
+<p>LiftOn's <em>chaining algorithm</em> currently only utilizes miniprot alignment results to fix the Liftoff annotation. However, it can be extended to chain together multiple DNA- and protein-based annotation files or aasembled RNA-Seq transcripts.</p>
+<p>DNA- and protein-based methods still have some limitations. We are developing a module to merge the LiftOn annotation with the released curated annotations to generate better annotations.</p>
+<p>As of v1.0.9 the per-locus processing step (the wall-clock hot spot) runs multi-threaded via <code>--threads N --locus-pipeline</code>; output is emitted in submission order, so a multi-threaded run is byte-for-byte identical to <code>--threads 1</code>.</p>
+<div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
+</section>
 
-| Default behavior | Since | Opt-out flag |
-|---|---|---|
-| Place a reference gene at a second unoccupied target locus | v1.0.14 | `--no-rescue-second-locus` |
-| Rescue compact-genome hits with at least 0.8 protein coverage | v1.0.12 | `--no-coverage-rescue-gate` |
-| Carry matching isoforms onto miniprot-rescued genes | v1.0.12 | `--no-rescue-isoforms` |
-| Extend miniprot-derived terminal CDS and exon by the downstream stop codon | v1.0.12 | `--no-orf-stop-completion` |
-| Score miniprot's native CDS-only model as a third merge candidate | v1.0.10 | `--no-miniprot-candidate` |
-| Lower the miniprot rescue identity floor (0.50 toward 0.30) as recall drops | v1.0.10 | `--no-adaptive-rescue-floor` |
-| Rescue reference coding genes missed by DNA lift (`lifton_rescue=miniprot_only`) | v1.0.9 | `--no-miniprot-rescue` |
-| Lift all gene-like top-level types (pseudogenes, `ncRNA_gene`, etc.) | v1.0.9 | `--gene-only` |
-| Keep the higher-scoring model per transcript (best-of-outcome merge) | v1.0.9 | `--legacy-merge` |
-| Use anchor-windowed alignment above ~2,500 aa / 8,000 nt to bound memory | v1.0.9 | `--full-dp-align` |
 
-## Installation
+<section id="cite-us" class="">
+<h2>Cite us<a class="headerlink" href="#cite-us" title="Permalink to this heading">#</a></h2>
+<p>Kua-Hao Chao, Jakob M. Heinz, Celine Hoh, Alan Mao, Alaina Shumate, Mihaela Pertea, and Steven L. Salzberg. <i>"Combining DNA and protein alignments to improve genome annotation with LiftOn."</i> <b>Genome Research</b> 35.2, 311-325 (2025), doi: https://doi.org/10.1101/gr.279620.124.
+<a href="https://doi.org/10.1093/bioinformatics/btaa1016" target="_blank"> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> </a> </p>
 
-LiftOn requires Python 3.10 or newer. Install the Python package from [PyPI](https://pypi.org/project/lifton/):
+<p>Alaina Shumate, and Steven L. Salzberg. <i>"Liftoff: accurate mapping of gene annotations."</i> <b>Bioinformatics</b> 37.12 (2021): 1639-1643.
 
-```bash
-pip install lifton
-```
+<a href="https://doi.org/10.1093/bioinformatics/btaa1016" target="_blank"> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg>
+</a>
+</p><div class="line-block">
+<div class="line"><br></div>
+</div>
+</section>
 
-Fresh standard lifts also require `minimap2` and `miniprot` on `PATH` (pip does not install them). Install both via Conda with strict channel priority:
+<br>
+<br>
+<br>
 
-```bash
-conda install --override-channels -c conda-forge -c bioconda --strict-channel-priority minimap2 miniprot
-```
-
-Standard pip installs do not require `mappy` or a C compiler. If you want the optional experimental in-process Liftoff path, install `pip install "lifton[native]"` (requires a C compiler and zlib headers) or install prebuilt `mappy` from Conda. See the [installation guide](https://khchao.com/LiftOn/content/installation.html) for complete Conda, macOS, and Seqera/Wave setups.
-
-To install from source:
-
-```bash
-git clone https://github.com/Kuanhao-Chao/LiftOn
-cd LiftOn
-python -m pip install .
-```
-
-## Quick start
-
-Run LiftOn with a reference annotation (GFF3 or GTF), a target genome FASTA, and a reference genome FASTA:
-
-```bash
-lifton -g reference.gff3 -o lifton.gff3 target.fa reference.fa
-```
-
-For multi-threaded runs, extra gene copies, and isolated intermediate files:
-
-```bash
-lifton -g reference.gff3 -o out/lifton.gff3 -t 8 -copies -sc 0.95 -dir out/lifton_run target.fa reference.fa
-```
-
-See the [Quick Start Guide](https://khchao.com/LiftOn/content/quickstart.html) for a worked chromosome 22 walkthrough, or run the [Google Colab notebook](https://colab.research.google.com/github/Kuanhao-Chao/LiftOn/blob/main/notebook/lifton_example.ipynb).
-
-## How LiftOn works
-
-Given a reference genome <i>R</i>, its annotation <i>R</i><sub>A</sub>, and a target genome <i>T</i>, LiftOn transfers <i>R</i><sub>A</sub> onto <i>T</i> to produce <i>T</i><sub>A</sub>.
-
-<p align="center">
-  <img alt="Illustration of lifting annotations from a reference genome to a target genome" src="https://storage.googleapis.com/storage.khchao.com/figures/LiftOn/liftover_illustration.gif" width="672">
-</p>
-
-DNA-only lift-over ([Liftoff](https://academic.oup.com/bioinformatics/article/37/12/1639/6035128?login=true)) preserves gene structure and non-coding features well on close assemblies, but breaks down as sequences diverge and can leave frameshifts or premature stops in coding regions. Protein-to-genome alignment ([miniprot](https://github.com/lh3/miniprot)) tolerates divergence far better, but lacks UTRs, non-coding genes, and full locus structure (see the [FAQ on Liftoff and miniprot](https://khchao.com/LiftOn/content/how_to_page.html#why-lifton-qa)). LiftOn combines both through a [protein maximization algorithm](https://khchao.com/LiftOn/content/behind_scenes.html#protein-maximization-algorithm) and rescue pass:
-
-1. In the *chaining* step, LiftOn translates the Liftoff and miniprot models at each locus, aligns them to the full-length reference protein, and chains the highest-scoring CDS segments together. For each transcript, it keeps the top-scoring model among the chained merge, Liftoff-only, and miniprot-native candidates.
-2. In the *open reading frame (ORF) search*, LiftOn inspects coding transcripts with frameshifts or altered start or stop codons and searches alternative frames for the valid ORF that best matches the reference protein, honoring declared recodings and genetic codes.
-3. In the *miniprot-only rescue* pass, LiftOn fills in reference coding genes that DNA alignment missed, as well as unoccupied second target loci, carrying over matching isoforms and terminal stop codons.
-
-For worked cross-species comparisons, see the [Mouse to Rat](https://khchao.com/LiftOn/content/distant_species_liftover/liftover_mouse_2_rat.html#distant-species-liftover-mouse-to-rat), [Drosophila](https://khchao.com/LiftOn/content/distant_species_liftover/liftover_drosophila_erecta.html#distant-species-liftover-drosophila-melanogaster-2-erecta), and [Benchmarks](https://khchao.com/LiftOn/content/benchmarks.html) documentation.
-
-## Inputs and outputs
-
-### Inputs
-
-- Target genome <i>T</i> in FASTA format
-- Reference genome <i>R</i> in FASTA format
-- Reference annotation <i>R</i><sub>A</sub> in GFF3 or GTF format
-
-### Outputs
-
-- Target annotation <i>T</i><sub>A</sub> (`lifton.gff3` by default), structurally validated before publication
-- Working directory (`lifton_output/` by default, configurable with `-dir`):
-  - `score.txt`: per-transcript DNA and protein sequence identities and mutation classifications
-  - `run_manifest.json`: command, input SHA-256 fingerprints, tool versions, timings, counts, and native signals
-  - `stats/`: mapped features, extra gene copies, and unmapped features
-  - `liftoff/`, `miniprot/`, and `intermediate_files/`: intermediate alignments and databases
-
-## Documentation
-
-Full documentation is hosted at [khchao.com/LiftOn](https://khchao.com/LiftOn/).
-
-| Section | Pages |
-|---|---|
-| Getting started | [Installation](https://khchao.com/LiftOn/content/installation.html), [Quick Start](https://khchao.com/LiftOn/content/quickstart.html), [User Manual](https://khchao.com/LiftOn/content/function_manual.html) |
-| Examples | [Same species](https://khchao.com/LiftOn/content/same_species_liftover/index.html), [Closely related species](https://khchao.com/LiftOn/content/close_species_liftover/index.html), [Distantly related species](https://khchao.com/LiftOn/content/distant_species_liftover/index.html) |
-| Reference | [Output files](https://khchao.com/LiftOn/content/output_explanation.html), [BigBed conversion](https://khchao.com/LiftOn/content/bigbed_conversion.html), [Gene and transcript counting](https://khchao.com/LiftOn/content/feature_counting.html), [Evaluation metrics](https://khchao.com/LiftOn/content/evaluation_metrics.html), [Benchmarks](https://khchao.com/LiftOn/content/benchmarks.html), [Behind the scenes](https://khchao.com/LiftOn/content/behind_scenes.html) |
-| Project and help | [Large-genome troubleshooting](https://khchao.com/LiftOn/content/large_genome_resource_failures.html), [FAQ](https://khchao.com/LiftOn/content/how_to_page.html), [Changelog](https://github.com/Kuanhao-Chao/LiftOn/blob/main/CHANGELOG.md), [Development](https://khchao.com/LiftOn/content/development.html), [License](https://khchao.com/LiftOn/content/license.html), [Contact](https://khchao.com/LiftOn/content/contact.html) |
-
-## Limitations
-
-LiftOn's chaining step currently combines Liftoff with miniprot only. Extending it to additional annotation sources or assembled RNA-Seq transcripts, or merging LiftOn output with curated annotations, remains future work.
-
-Multi-threaded runs (`-t N` / `--threads N`) parallelize both alignment and per-locus processing automatically, emitting output in deterministic order that matches `--threads 1` byte for byte.
-
-## Support and contributors
-
-Check the [documentation](https://khchao.com/LiftOn/) first. For usage questions, bug reports, or feature requests, open an issue on the [GitHub issue tracker](https://github.com/Kuanhao-Chao/LiftOn/issues).
-
-LiftOn was designed and developed by [Kuan-Hao Chao](https://khchao.com/). Documentation was written by [Kuan-Hao Chao](https://khchao.com/) and [Alan Mao](https://github.com/am12), who also designed the LiftOn logo.
-
-## Citation
-
-If you use LiftOn, please cite:
-
-- Kuan-Hao Chao, Jakob M. Heinz, Celine Hoh, Alan Mao, Alaina Shumate, Mihaela Pertea, and Steven L. Salzberg. *"Combining DNA and protein alignments to improve genome annotation with LiftOn."* **Genome Research** 35(2), 311-325 (2025). [https://doi.org/10.1101/gr.279620.124](https://doi.org/10.1101/gr.279620.124)
-- Alaina Shumate and Steven L. Salzberg. *"Liftoff: accurate mapping of gene annotations."* **Bioinformatics** 37(12), 1639-1643 (2021). [https://doi.org/10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016)
-
-<p align="center">
-  <img alt="Johns Hopkins University" src="https://storage.googleapis.com/storage.khchao.com/figures/jhu-logo-dark.png">
-</p>
+<img alt="My Logo" class="logo header-image only-light align-center" src="https://storage.googleapis.com/storage.khchao.com/figures/jhu-logo-dark.png">
